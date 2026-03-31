@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Transfer{% endblock %}
+{% block content %}
+
+{% if success %}
+<div class="card" style="border:2px solid #27ae60">
+  <div class="alert alert-success">
+    Transferred <strong>${{ "%.2f"|format(amount) }}</strong> to <strong>{{ to_user }}</strong>.
+  </div>
+  <a href="/transfer" class="btn btn-primary">Make Another Transfer</a>
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>
+    Transfer Funds
+    <span class="vuln-badge">VULN-8: CSRF</span>
+    <span class="vuln-badge" style="background:#0f3460">VULN-6: Race Condition</span>
+  </h2>
+
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+
+  {% if user %}
+  <p style="margin-bottom:1rem; color:#555">
+    Your balance: <strong style="color:#27ae60">${{ "%.2f"|format(user.balance) }}</strong>
+  </p>
+  {% endif %}
+
+  <!-- [VULN-8] No CSRF token — cross-origin form can trigger this action -->
+  <form method="POST" action="/transfer">
+    <label>Recipient Username</label>
+    <input type="text" name="to_user" placeholder="Enter username">
+
+    <label>Amount</label>
+    <input type="number" name="amount" step="0.01" min="0.01" placeholder="0.00">
+
+    <button type="submit" class="btn btn-primary">Send</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Apply Coupon <span class="vuln-badge" style="background:#0f3460">VULN-6: Race Condition</span></h2>
+  <p style="font-size:.85rem; color:#888; margin-bottom:1rem">
+    Available codes: <code>SAVE50</code>, <code>DISCOUNT20</code>, <code>FREECASH100</code>
+  </p>
+  <div style="display:flex; gap:.5rem">
+    <input type="text" id="coupon-code" placeholder="Enter coupon code" style="flex:1; margin:0">
+    <button class="btn btn-secondary" onclick="applyCoupon()">Apply</button>
+  </div>
+  <div id="coupon-result" style="margin-top:.7rem; font-size:.9rem"></div>
+</div>
+
+{% if history %}
+<div class="card">
+  <h2>Transfer History</h2>
+  <table>
+    <thead><tr><th>To</th><th>Amount</th><th>Date</th></tr></thead>
+    <tbody>
+      {% for t in history %}
+      <tr>
+        <td>{{ t.to_username }}</td>
+        <td>${{ "%.2f"|format(t.amount) }}</td>
+        <td>{{ t.created_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<script>
+function applyCoupon() {
+  const code = document.getElementById('coupon-code').value;
+  const result = document.getElementById('coupon-result');
+  result.textContent = 'Applying...';
+  const fd = new FormData();
+  fd.append('code', code);
+  fetch('/apply_coupon', { method: 'POST', body: fd })
+    .then(r => r.json())
+    .then(d => {
+      result.style.color = d.success ? '#27ae60' : '#e94560';
+      result.textContent = d.message || d.error;
+    })
+    .catch(e => { result.style.color='#e94560'; result.textContent = 'Error: '+e; });
+}
+</script>
+
+{% endblock %}

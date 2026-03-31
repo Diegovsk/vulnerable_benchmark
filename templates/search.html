@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Search Products <span class="vuln-badge">VULN-2: Reflected XSS</span></h2>
+  <form method="GET" action="/search">
+    <input type="text" name="q" value="{{ request.args.get('q','') }}" placeholder="Search products...">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+</div>
+
+{% if request.args.get('q') is not none %}
+<div class="card">
+  <!-- [VULN-2] query is a Markup() object — rendered as raw HTML without escaping -->
+  <p style="margin-bottom:1rem; color:#555">
+    Results for: <strong>{{ query }}</strong>
+  </p>
+
+  {% if products %}
+  <table>
+    <thead><tr><th>Name</th><th>Description</th><th>Price</th><th></th></tr></thead>
+    <tbody>
+      {% for p in products %}
+      <tr>
+        <td><a href="/products/{{ p.id }}">{{ p.name }}</a></td>
+        <td>{{ p.description }}</td>
+        <td>${{ "%.2f"|format(p.price) }}</td>
+        <td><a href="/products/{{ p.id }}" class="btn btn-secondary" style="padding:.3rem .7rem;font-size:.8rem">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#888">No products found.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

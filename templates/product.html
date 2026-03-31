@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ product.name }}</h2>
+  <p style="color:#555; margin-bottom:.5rem">{{ product.description }}</p>
+  <p style="font-size:1.4rem; font-weight:700; color:#e94560; margin-bottom:1rem">
+    ${{ "%.2f"|format(product.price) }}
+  </p>
+  <form method="POST" action="/cart/add" style="display:inline-flex; gap:.5rem; align-items:center">
+    <input type="hidden" name="product_id" value="{{ product.id }}">
+    <input type="number" name="quantity" value="1" style="width:70px; margin:0">
+    <button type="submit" class="btn btn-primary">Add to Cart</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Reviews <span class="vuln-badge">VULN-3: Stored XSS</span></h2>
+
+  {% if reviews %}
+  <div style="margin-bottom:1.5rem">
+    {% for r in reviews %}
+    <div style="border:1px solid #eee; border-radius:6px; padding:1rem; margin-bottom:.8rem">
+      <div style="font-weight:600; font-size:.9rem; color:#0f3460; margin-bottom:.4rem">
+        {{ r.username }} <span style="color:#aaa; font-weight:400; font-size:.8rem">— {{ r.created_at }}</span>
+      </div>
+      <!-- [VULN-3] review content rendered as raw HTML — stored XSS executes here -->
+      <div>{{ r.content | safe }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="color:#888; margin-bottom:1rem">No reviews yet. Be the first!</p>
+  {% endif %}
+
+  <h2 style="margin-bottom:.8rem">Leave a Review</h2>
+  <form method="POST" action="/products/{{ product.id }}/review">
+    <label>Your review (HTML allowed)</label>
+    <textarea name="content" rows="4" placeholder="Write your review..."></textarea>
+    <button type="submit" class="btn btn-secondary">Submit Review</button>
+  </form>
+</div>
+{% endblock %}

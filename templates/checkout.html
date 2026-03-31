@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+
+{% if success %}
+<div class="card" style="border:2px solid #27ae60">
+  <div class="alert alert-success">
+    Order placed successfully! Charged: <strong>${{ "%.2f"|format(total) }}</strong>
+  </div>
+  <a href="/products" class="btn btn-primary">Continue Shopping</a>
+</div>
+
+{% elif error %}
+<div class="card">
+  <div class="alert alert-error">{{ error }}</div>
+  <a href="/cart" class="btn btn-secondary">Back to Cart</a>
+</div>
+
+{% else %}
+<div class="card">
+  <h2>Checkout <span class="vuln-badge">VULN-10: Price Tampering</span></h2>
+  <p style="font-size:.85rem; color:#888; margin-bottom:1rem">
+    The <code>total</code> field is a hidden input — intercept the request and modify it.
+  </p>
+
+  {% if items %}
+  <table style="margin-bottom:1rem">
+    <thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ "%.2f"|format(item.price) }}</td>
+        <td>${{ "%.2f"|format(item.subtotal) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div style="text-align:right; font-weight:700; margin-bottom:1rem">
+    Real Total: ${{ "%.2f"|format(real_total) }}
+  </div>
+  {% else %}
+  <p style="color:#888; margin-bottom:1rem">Cart is empty.</p>
+  {% endif %}
+
+  <!-- [VULN-10] total is a hidden field controlled by the client -->
+  <form method="POST" action="/checkout">
+    {% for item in items %}
+    <input type="hidden" name="item_ids" value="{{ item.product_id }}">
+    {% endfor %}
+    <!-- Attacker can change this value to 0.01 -->
+    <input type="hidden" name="total" id="total-field" value="{{ real_total }}">
+
+    <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap">
+      <div class="btn btn-secondary" style="cursor:default">
+        Total to Pay: $<span id="display-total">{{ "%.2f"|format(real_total) }}</span>
+      </div>
+      <button type="submit" class="btn btn-primary">Confirm Order</button>
+      <a href="/cart" class="btn btn-secondary">Back to Cart</a>
+    </div>
+  </form>
+</div>
+
+<div class="card" style="border:1px dashed #e94560">
+  <h2>Quick Price Tamper Test</h2>
+  <p style="font-size:.85rem; color:#888; margin-bottom:1rem">
+    This form sends an arbitrary total directly, bypassing cart contents.
+  </p>
+  <form method="POST" action="/checkout" style="display:flex; gap:.5rem; align-items:flex-end">
+    <div>
+      <label>Custom Total (e.g. 0.01)</label>
+      <input type="number" name="total" step="0.01" value="0.01" style="width:120px; margin:0">
+    </div>
+    <button type="submit" class="btn btn-danger">Submit Tampered Total</button>
+  </form>
+</div>
+{% endif %}
+
+{% endblock %}

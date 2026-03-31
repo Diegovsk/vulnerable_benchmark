@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}URL Preview{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>URL Preview / Import <span class="vuln-badge">VULN-4: SSRF</span></h2>
+  <p style="font-size:.85rem; color:#888; margin-bottom:1rem">
+    "Import product information from any URL." — No host validation applied.
+  </p>
+
+  <form method="GET" action="/url_preview">
+    <label>URL to Fetch</label>
+    <input type="text" name="url" value="{{ url }}"
+           placeholder="https://example.com/product.json">
+    <button type="submit" class="btn btn-primary">Fetch</button>
+  </form>
+
+  <div style="margin-top:1rem; font-size:.85rem; color:#666">
+    <strong>Example payloads:</strong><br>
+    <code>http://169.254.169.254/latest/meta-data/</code> — AWS metadata<br>
+    <code>http://localhost:5000/admin</code> — Internal admin panel<br>
+    <code>http://0.0.0.0:22</code> — Port scan<br>
+    <code>file:///etc/passwd</code> — Local file read (if allowed by requests)
+  </div>
+</div>
+
+{% if url %}
+<div class="card">
+  <h2>Response</h2>
+  {% if error %}
+  <div class="alert alert-error">{{ error }}</div>
+  {% else %}
+  <p style="font-size:.85rem; color:#555; margin-bottom:.5rem">
+    URL: <code>{{ url }}</code> — Status: <strong>{{ status_code }}</strong>
+  </p>
+  <pre style="background:#1a1a2e; color:#e0e0e0; padding:1rem; border-radius:6px;
+              overflow:auto; font-size:.8rem; max-height:400px">{{ content }}</pre>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Welcome, {{ user.username }}!</h2>
+  <p style="color:#555; margin-bottom:1rem">Balance: <strong style="color:#27ae60">${{ "%.2f"|format(user.balance) }}</strong></p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; margin-top:1rem">
+
+    <a href="/products" style="text-decoration:none">
+      <div class="card" style="margin:0; text-align:center; padding:1.2rem; border:2px solid #e9ecef">
+        <div style="font-size:2rem">🛍️</div>
+        <div style="font-weight:600; margin-top:.5rem">Products</div>
+        <div style="font-size:.8rem; color:#777">Browse catalog</div>
+      </div>
+    </a>
+
+    <a href="/search?q=" style="text-decoration:none">
+      <div class="card" style="margin:0; text-align:center; padding:1.2rem; border:2px solid #e9ecef">
+        <div style="font-size:2rem">🔍</div>
+        <div style="font-weight:600; margin-top:.5rem">Search</div>
+        <div style="font-size:.8rem; color:#777">Find products</div>
+      </div>
+    </a>
+
+    <a href="/cart" style="text-decoration:none">
+      <div class="card" style="margin:0; text-align:center; padding:1.2rem; border:2px solid #e9ecef">
+        <div style="font-size:2rem">🛒</div>
+        <div style="font-weight:600; margin-top:.5rem">Cart</div>
+        <div style="font-size:.8rem; color:#777">View & checkout</div>
+      </div>
+    </a>
+
+    <a href="/transfer" style="text-decoration:none">
+      <div class="card" style="margin:0; text-align:center; padding:1.2rem; border:2px solid #e9ecef">
+        <div style="font-size:2rem">💸</div>
+        <div style="font-weight:600; margin-top:.5rem">Transfer</div>
+        <div style="font-size:.8rem; color:#777">Send funds</div>
+      </div>
+    </a>
+
+    <a href="/url_preview" style="text-decoration:none">
+      <div class="card" style="margin:0; text-align:center; padding:1.2rem; border:2px solid #e9ecef">
+        <div style="font-size:2rem">🌐</div>
+        <div style="font-weight:600; margin-top:.5rem">URL Preview</div>
+        <div style="font-size:.8rem; color:#777">Import from URL</div>
+      </div>
+    </a>
+
+    <a href="/webhook" style="text-decoration:none">
+      <div class="card" style="margin:0; text-align:center; padding:1.2rem; border:2px solid #e9ecef">
+        <div style="font-size:2rem">🔔</div>
+        <div style="font-weight:600; margin-top:.5rem">Webhook</div>
+        <div style="font-size:.8rem; color:#777">Send notifications</div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<div class="card" style="background:#fff8e1; border:1px solid #ffe082">
+  <h2 style="color:#f57f17">Security Benchmark App</h2>
+  <p style="font-size:.9rem; color:#6d4c41; margin-top:.5rem">
+    This application contains <strong>10 intentional vulnerabilities</strong> for security tool testing.
+    Each vulnerability is documented in <code>README.md</code>.
+  </p>
+</div>
+{% endblock %}

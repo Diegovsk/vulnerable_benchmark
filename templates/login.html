@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VulnShop — Login</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #1a1a2e; display: flex;
+           justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .box { background: #fff; border-radius: 10px; padding: 2.5rem 2rem; width: 360px;
+           box-shadow: 0 8px 32px rgba(0,0,0,.3); }
+    h1   { text-align: center; color: #e94560; margin-bottom: 1.5rem; font-size: 1.6rem; }
+    label { font-size: .85rem; font-weight: 600; display: block; margin-bottom: .3rem; }
+    input { width: 100%; padding: .55rem .8rem; border: 1px solid #ddd; border-radius: 4px;
+            font-size: .95rem; margin-bottom: 1rem; }
+    button { width: 100%; padding: .7rem; background: #e94560; color: #fff; border: none;
+             border-radius: 5px; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #c0392b; }
+    .error { background: #fde8e8; color: #c0392b; padding: .6rem; border-radius: 4px;
+             margin-bottom: 1rem; font-size: .85rem; }
+    .footer { text-align: center; margin-top: 1rem; font-size: .85rem; color: #666; }
+    .footer a { color: #0f3460; }
+    .hint { background: #f0f8ff; border: 1px solid #bee3f8; border-radius: 4px;
+            padding: .6rem; margin-bottom: 1rem; font-size: .78rem; color: #2c5282; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h1>VulnShop</h1>
+  <div class="hint">
+    <strong>Demo accounts:</strong><br>
+    admin / admin123 &nbsp;|&nbsp; alice / alice123 &nbsp;|&nbsp; bob / bob123
+  </div>
+  {% if error %}
+  <div class="error">{{ error }}</div>
+  {% endif %}
+  <form method="POST" action="/login">
+    <label>Username</label>
+    <input type="text" name="username" placeholder="username" autocomplete="off">
+    <label>Password</label>
+    <input type="password" name="password" placeholder="password">
+    <button type="submit">Login</button>
+  </form>
+  <div class="footer">No account? <a href="/register">Register</a></div>
+</div>
+</body>
+</html>

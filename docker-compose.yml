@@ -1,0 +1,13 @@
+services:
+  vulnshop:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - db_data:/data
+    environment:
+      DATABASE: /data/vulnshop.db
+    restart: unless-stopped
+
+volumes:
+  db_data:

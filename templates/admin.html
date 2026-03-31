@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="card" style="border:2px solid #e94560">
+  <h2>Admin Panel</h2>
+  <p style="font-size:.85rem; color:#888; margin-bottom:1rem">
+    Accessible after SQLi auth bypass or with admin credentials.
+  </p>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Username</th><th>Email</th><th>Balance</th><th>Password</th><th>Admin</th></tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>${{ "%.2f"|format(u.balance) }}</td>
+        <td><code>{{ u.password }}</code></td>
+        <td>{% if u.is_admin %}Yes{% else %}No{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

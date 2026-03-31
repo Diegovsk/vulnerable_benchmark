@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VulnShop — Register</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #1a1a2e; display: flex;
+           justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .box { background: #fff; border-radius: 10px; padding: 2.5rem 2rem; width: 360px;
+           box-shadow: 0 8px 32px rgba(0,0,0,.3); }
+    h1   { text-align: center; color: #e94560; margin-bottom: 1.5rem; font-size: 1.6rem; }
+    label { font-size: .85rem; font-weight: 600; display: block; margin-bottom: .3rem; }
+    input { width: 100%; padding: .55rem .8rem; border: 1px solid #ddd; border-radius: 4px;
+            font-size: .95rem; margin-bottom: 1rem; }
+    button { width: 100%; padding: .7rem; background: #0f3460; color: #fff; border: none;
+             border-radius: 5px; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #1a5276; }
+    .error { background: #fde8e8; color: #c0392b; padding: .6rem; border-radius: 4px;
+             margin-bottom: 1rem; font-size: .85rem; }
+    .footer { text-align: center; margin-top: 1rem; font-size: .85rem; color: #666; }
+    .footer a { color: #0f3460; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h1>Register</h1>
+  {% if error %}
+  <div class="error">{{ error }}</div>
+  {% endif %}
+  <form method="POST" action="/register">
+    <label>Username</label>
+    <input type="text" name="username" required>
+    <label>Email</label>
+    <input type="email" name="email">
+    <label>Password</label>
+    <input type="password" name="password" required>
+    <button type="submit">Create Account</button>
+  </form>
+  <div class="footer">Have an account? <a href="/login">Login</a></div>
+</div>
+</body>
+</html>
